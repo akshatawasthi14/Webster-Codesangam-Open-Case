@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-SERVICE.onrender.com/api/:path*"
+      "destination": "https://open-case-xj5k.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
