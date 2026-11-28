@@ -242,6 +242,24 @@ cd ../server && npm run dev
 cd ../client && npm run dev
 ```
 
+## Deployment
+ 
+Open Case runs on free hosting with three services:
+ 
+| Part | Host | Settings |
+| --- | --- | --- |
+| React client (`client/`) | Vercel | Root directory `client`, build `npm run build`, output `dist` |
+| Express API (`server/`) | Render (free web service) | Root directory `server`, build `npm install`, start `npm start`, health check `/api/health` |
+| PostgreSQL | Neon (free) | Use the **direct** connection string (host without `-pooler`) |
+ 
+Key points:
+ 
+- **One origin for the browser.** `client/vercel.json` rewrites `/api/*` to the Render service, so the session cookie (`sameSite: lax`) works. Leave `VITE_API_BASE_URL` unset.
+- **Migrations are run once from a laptop** against the cloud database: set `DATABASE_URL`, then `npm run migrate` and `npm run seed` from the repo root.
+- **Production variables** are set in the Render dashboard. See the commented list at the bottom of `.env.example`.
+- **Free-tier caveats:** Render sleeps after 15 idle minutes, its disk is ephemeral (uploaded attachments are lost on restart), and the SLA job only runs while the service is awake.
+
+
 ## Testing
 
 The test plan targets the properties the project claims, so each guarantee has a test that would fail if it stopped holding.
